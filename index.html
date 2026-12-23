@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{% for post in paginator.posts %}
+<article class="post">
+{% if post.title != "" %}<h2 class="title"><a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>{% endif %}
+{% include preview.html %}
+{% include stamp.html post=post %}
+</article>
+{% endfor %}
+{% if site.posts.size == 0 %}<p>The first post is coming soon.</p>{% endif %}
+{% if paginator.total_pages > 1 %}
+<nav class="pages">
+{% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">Newer posts</a>{% endif %}
+{% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">Older posts</a>{% endif %}
+</nav>
+{% endif %}

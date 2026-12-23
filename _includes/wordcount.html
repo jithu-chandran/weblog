@@ -1,0 +1,2 @@
+{%- assign n = post.content | strip_html | number_of_words -%}
+{%- if n > 999 -%}{%- assign th = n | divided_by: 1000 -%}{%- assign rest = n | modulo: 1000 | prepend: "000" | slice: -3, 3 -%}{{ th }},{{ rest }}{%- else -%}{{ n }}{%- endif -%}

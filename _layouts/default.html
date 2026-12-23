@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{%- assign summary = page.content | default: "" | strip_html | normalize_whitespace | truncate: 60 -%}
+{%- if page.layout == "post" and page.title != "" %}
+<title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+{%- elsif page.layout == "post" %}
+<title>{{ summary }} | {{ site.title | escape }}</title>
+{%- else %}
+<title>{{ site.title | escape }}</title>
+{%- endif %}
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+</head>
+<body>
+<header class="top"><div class="wrap"><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></div></header>
+<main class="wrap">
+{{ content }}
+</main>
+</body>
+</html>

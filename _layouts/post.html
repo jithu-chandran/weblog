@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article class="post">
+{% if page.title != "" %}<h1 class="title">{{ page.title | escape }}</h1>{% endif %}
+{{ content }}
+{% include stamp.html post=page %}
+</article>
+<p class="pages"><a href="{{ '/' | relative_url }}">All posts</a></p>

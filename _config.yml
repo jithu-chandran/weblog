@@ -1,0 +1,23 @@
+title: Jithu Chandran's Weblog
+url: https://jithuchandran.com
+
+# Posts longer than this many characters are cut off on the home page,
+# with a link to the full post.
+character_limit: 500
+
+# How many posts to show before an "Older posts" link.
+paginate: 20
+paginate_path: /page/:num/
+
+# Post times are read and shown in this time zone.
+timezone: Europe/London
+
+permalink: /:year/:month/:day/:title/
+future: true
+markdown: kramdown
+plugins:
+  - jekyll-paginate
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post, title: "" }
+exclude: [README.md, Gemfile, Gemfile.lock, vendor]

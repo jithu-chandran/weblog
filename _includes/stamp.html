@@ -1,0 +1,10 @@
+{%- comment -%}
+The small line under a post: # 23rd December 2026, 6:30 pm
+The time is left out when a post was not given one.
+{%- endcomment -%}
+{%- assign d = include.post.date | date: "%-d" | plus: 0 -%}
+{%- assign ones = d | modulo: 10 -%}
+{%- assign suffix = "th" -%}
+{%- if d < 11 or d > 13 -%}{%- case ones -%}{%- when 1 -%}{%- assign suffix = "st" -%}{%- when 2 -%}{%- assign suffix = "nd" -%}{%- when 3 -%}{%- assign suffix = "rd" -%}{%- endcase -%}{%- endif -%}
+{%- assign clock = include.post.date | date: "%H:%M" -%}
+<p class="stamp"><a href="{{ include.post.url | relative_url }}" aria-label="Link to this post">#</a> <a href="{{ include.post.url | relative_url }}"><time datetime="{{ include.post.date | date_to_xmlschema }}">{{ d }}{{ suffix }} {{ include.post.date | date: "%B %Y" }}{% if clock != "00:00" %}, {{ include.post.date | date: "%-I:%M %P" }}{% endif %}</time></a></p>

@@ -1,0 +1,32 @@
+{%- comment -%}
+Shows a post in full if it fits site.character_limit, otherwise the start of it
+and a link to the rest. Whole paragraphs keep their links and formatting; the
+paragraph where the limit falls is cut at a word. A preview never runs past a
+heading.
+{%- endcomment -%}
+{%- assign limit = site.character_limit -%}
+{%- assign total = post.content | strip_html | normalize_whitespace | size -%}
+{%- if total <= limit -%}
+{{ post.content }}
+{%- else -%}
+{%- assign left = limit -%}
+{%- assign chunks = post.content | split: "</p>" -%}
+{%- for chunk in chunks -%}
+{%- assign text = chunk | strip_html | normalize_whitespace | strip -%}
+{%- assign size = text | size -%}
+{%- assign start = chunk | lstrip | slice: 0, 2 -%}
+{%- if chunk contains "<h" and left < limit -%}
+<p><a class="more" href="{{ post.url | relative_url }}">[… {% include wordcount.html %} words]</a></p>
+{%- break -%}
+{%- elsif size > left -%}
+{%- assign words = text | truncate: left, "" | split: " " | pop | join: " " -%}
+<p>{{ words }} <a class="more" href="{{ post.url | relative_url }}">[… {% include wordcount.html %} words]</a></p>
+{%- break -%}
+{%- elsif start == "<p" -%}
+{{ chunk }}</p>
+{%- elsif size > 0 -%}
+<p>{{ text }}</p>
+{%- endif -%}
+{%- assign left = left | minus: size -%}
+{%- endfor -%}
+{%- endif -%}
