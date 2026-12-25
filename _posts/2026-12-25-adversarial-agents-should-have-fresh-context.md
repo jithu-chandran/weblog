@@ -1,5 +1,5 @@
 ---
-title: "Adversarial agents should have fresh context"
+title: "Adversarial & Judge agents should have fresh context"
 date: 2026-12-25 21:17
 ---
 These two papers ([Paper 1](https://neurips.cc/virtual/2026/loc/sydney/168137) & [Paper 2](https://arxiv.org/abs/2610.10608)) explore agent configurations for conducting Security Operations Center (SOC) investigations. The authors' initial experiments showed mixed results across five standard configurations that they explored: Direct-Prompt, ReAct, Self-Consistency, Self-Refine and CoVe. They also observed that a significant number of correct decisions were incorrectly flipped when the adversarial agent had access to the primary agent's reasoning context.
