@@ -1,6 +1,6 @@
 ---
 title: "Adversarial & Judge agents should have fresh context"
-date: 2026-12-25 21:17
+date: 2026-12-25 22:09
 ---
 ***TL;DR: While using multi-agentic configurations in tasks requiring decision-making, having fresh non-contaminated context significantly improves performance.***
 
